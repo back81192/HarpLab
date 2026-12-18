@@ -1,14 +1,14 @@
 # HarpLab
 
-[简体中文](README.md) · [Download v1.0](https://github.com/back81192/HarpLab/releases/download/v1.0/HarpLab_Offline_v1.0.html) · [Releases](https://github.com/back81192/HarpLab/releases) · [GPL-2.0-only](LICENSE)
+**[Practice online](https://back81192.github.io/HarpLab/)** · [Download offline version](https://github.com/back81192/HarpLab/releases/download/v1.0/HarpLab_Offline_v1.0.html) · [Releases](https://github.com/back81192/HarpLab/releases) · [简体中文](README.md) · [GPL-2.0-only](LICENSE)
 
-HarpLab is an offline practice tool for **10-hole Richter-tuned diatonic harmonicas**. Play a reference note, check your pitch against it, and practice with a metronome. The app and its audio samples fit in one HTML file.
+HarpLab is a practice tool for **10-hole Richter-tuned diatonic harmonicas**. Play a reference note, check your pitch against it, and practice with a metronome. Use it online or download a single HTML file with all the audio samples for offline practice.
 
 ![HarpLab in English with a tuner, pitch history, interactive note map and metronome](docs/harplab-en.png)
 
 ## Try a first exercise
 
-1. [Download the HTML file](https://github.com/back81192/HarpLab/releases/download/v1.0/HarpLab_Offline_v1.0.html) and open it in a browser. Once downloaded, HarpLab works offline.
+1. [Open HarpLab online](https://back81192.github.io/HarpLab/). No installation is required. For offline practice, [download HarpLab v1.0](https://github.com/back81192/HarpLab/releases/download/v1.0/HarpLab_Offline_v1.0.html) and open the HTML file in your browser.
 2. Select your harp key and position. On a C harp in first position, hold **4 blow** to hear C5. Release it, then play the note on your harp.
 3. Select **Enable mic** and allow microphone access. Aim for the center of the meter and check the last seven seconds of pitch history. The tuner highlights every position matching the pitch it hears.
 4. Set the metronome to 80 BPM in 4/4. Alternate blowing and drawing on hole 4, one note per beat. For a visual pulse alone, turn the click volume down to 0%.
@@ -28,7 +28,7 @@ Audio is processed locally. HarpLab does not upload microphone audio. Preference
 
 ## Microphone access
 
-If your browser restricts microphone access for local files, run this command from the repository directory, open [HarpLab locally](http://127.0.0.1:8000/) and allow microphone access.
+If your browser restricts microphone access for local files, [open HarpLab online](https://back81192.github.io/HarpLab/) and allow microphone access. To run it locally, run this command from the repository directory and open [HarpLab locally](http://127.0.0.1:8000/).
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1

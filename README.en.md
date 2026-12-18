@@ -1,14 +1,16 @@
 # HarpLab
 
-**[Practice online](https://back81192.github.io/HarpLab/)** · [Download offline version](https://github.com/back81192/HarpLab/releases/download/v1.0/HarpLab_Offline_v1.0.html) · [Releases](https://github.com/back81192/HarpLab/releases) · [简体中文](README.md) · [GPL-2.0-only](LICENSE)
+**[Practice online](https://back81192.github.io/HarpLab/)** · [Classic offline v1.0](https://github.com/back81192/HarpLab/releases/download/v1.0/HarpLab_Offline_v1.0.html) · [Releases](https://github.com/back81192/HarpLab/releases) · [简体中文](README.md) · [GPL-2.0-only](LICENSE)
 
 HarpLab is a practice tool for **10-hole Richter-tuned diatonic harmonicas**. Play a reference note, check your pitch against it, and practice with a metronome. Use it online or download a single HTML file with all the audio samples for offline practice.
 
 ![HarpLab in English with a tuner, pitch history, interactive note map and metronome](docs/harplab-en.png)
 
+Choose **Style** at the top right to switch between Alloy, Studio, Vintage Blues and Classic. On phones, tap the palette icon at the top. The metronome keeps playing and your browser remembers your choice.
+
 ## Try a first exercise
 
-1. [Open HarpLab online](https://back81192.github.io/HarpLab/). No installation is required. For offline practice, [download HarpLab v1.0](https://github.com/back81192/HarpLab/releases/download/v1.0/HarpLab_Offline_v1.0.html) and open the HTML file in your browser.
+1. [Open HarpLab online](https://back81192.github.io/HarpLab/). No installation is required. To use all four styles offline, [download the latest ZIP](https://github.com/back81192/HarpLab/archive/refs/heads/main.zip), extract it and open `index.html` in your browser.
 2. Select your harp key and position. On a C harp in first position, hold **4 blow** to hear C5. Release it, then play the note on your harp.
 3. Select **Enable mic** and allow microphone access. Aim for the center of the meter and check the last seven seconds of pitch history. The tuner highlights every position matching the pitch it hears.
 4. Set the metronome to 80 BPM in 4/4. Alternate blowing and drawing on hole 4, one note per beat. For a visual pulse alone, turn the click volume down to 0%.

@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
 HarpLab Offline v1.0
+Modified 2026-12-19: switchable instrument panels with local preference storage.
 Modified 2026-12-18: Simplified Chinese and English localization.
 Modified 2026-12-18: dedicated 10-hole Richter blues harmonica.
 Modified 2026-12-18: simplify sidebar and microphone status.
@@ -1033,6 +1034,335 @@ footer.footer{padding:10px 0 14px}
 @media(max-width:365px){
   #setupPanel .field select{padding-left:7px;padding-right:21px;background-position:right 6px center}
 }
+/* Finish selector. It moves into the compact toolbar on small screens. */
+.wordmark{display:none}
+#skinPicker{flex:none;position:relative;align-self:center;z-index:20}
+#skinToggle{display:flex;align-items:center;justify-content:center;gap:7px;height:34px;padding:0 11px;
+  background:var(--keycap,var(--paper));color:var(--ink);border:1px solid var(--line);
+  border-radius:var(--cut,18px);font-size:12px;font-weight:700}
+#skinToggle:is(:hover,[aria-expanded=true]){color:var(--green);border-color:currentColor}
+#skinToggle[aria-expanded=true] .chevron{transform:rotate(180deg)}
+#skinMenu{position:absolute;right:0;top:calc(100% + 6px);width:222px;max-height:calc(100dvh - 65px);
+  overflow:auto;background:var(--paper);color:var(--ink);padding:5px;box-shadow:0 10px 30px #1114;
+  border:1px solid var(--line);border-radius:var(--cut,14px);animation:open-language .15s ease-out}
+#skinMenu button{display:grid;grid-template-columns:57px 1fr 13px;align-items:center;gap:11px;
+  text-align:left;background:none;border:0;border-radius:var(--cut,9px);color:inherit;width:100%;
+  font-size:13px;min-height:52px;line-height:1.24;padding:6px 9px;font-weight:650}
+#skinMenu button:hover{background:var(--bg)}
+#skinMenu button:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+#skinMenu button[aria-checked=true]{color:var(--green);background:var(--mint)}
+#skinMenu button[aria-checked=true]:after{content:"";width:10px;height:5px;transform:rotate(-45deg);
+  border-left:2px solid;border-bottom:2px solid;margin-top:-3px}
+[data-choice=alloy]{--case:#e6e6e2;--glass:#354039;--pad:#fbf9f4;--pin:#ee4f16;--track:#26272a}
+[data-choice=studio]{--case:#262732;--glass:#0d1015;--pad:#73ebc0;--pin:#65eabb;--track:#ad9aff}
+[data-choice=blues]{--case:#f4eacc;--glass:#4b2822;--pad:#fff7da;--pin:#9c382b;--track:#b17f38}
+[data-choice=classic]{--case:#fcfaf3;--glass:#183c40;--pad:#c9ddd4;--pin:#389381;--track:#17363c}
+#skinMenu i{height:35px;background:var(--case);border-radius:4px;box-shadow:inset 0 0 0 1px #8885;
+  display:grid;grid-template-columns:10px 1fr;gap:3px;padding:5px}
+#skinMenu i:before{content:"";background:linear-gradient(var(--pad) 30%,transparent 30% 40%,var(--pin) 40% 55%,transparent 55% 67%,var(--glass) 67%)}
+#skinMenu i:after{content:"";background:linear-gradient(var(--glass) 0 32%,var(--case) 32% 44%,transparent 44% 65%,var(--track) 65% 81%,transparent 81%),
+  repeating-linear-gradient(90deg,var(--pad) 0 5px,var(--case) 5px 6px)}
+@media(min-width:861px) and (min-height:561px){
+  .section-title{position:relative;align-items:center;flex-wrap:nowrap;gap:clamp(7px,1vw,18px)}
+  .section-title .legend{margin-left:auto;flex-wrap:nowrap;white-space:nowrap;padding:0}
+  .section-title .legend span{gap:4px}
+  .section-title h2{margin-top:0}
+  .section-title .eyebrow{display:none}
+}
+@media(max-width:1140px){
+  #skinToggle{padding-inline:8px;gap:4px}
+  #skinToggle .chevron{display:none}
+  .section-title .legend{gap:6px}
+}
+@media(max-width:860px),(max-height:560px){
+  .compact-bar #skinPicker{display:flex;align-self:stretch}
+  #skinToggle{height:100%;min-height:36px;min-width:42px;border-radius:var(--cut,11px)}
+  #skinToggle .chevron{display:none}
+  #skinMenu{max-height:calc(100dvh - 62px)}
+}
+@media(max-width:500px){
+  #skinToggle span{display:none}
+  #quickBeat{min-width:80px;padding-inline:7px}
+}
+
+/* Material and ink for each instrument. Classic uses the original system palette. */
+:root[data-skin=alloy]{
+  color-scheme:light;--bg:#cccfcf;--paper:#e7e8e5;--keycap:#f6f6f3;--ink:#222629;
+  --muted-strong:#50565a;--line:#b7bbbc;--green:#a93509;--mint:#f8e1d4;--orange:#f05314;
+  --action:#ef5012;--on-action:#1e140e;--cut:5px;--radius:10px;
+  --screen:#28322d;--read:#e7f3d7;--dim:#c2d0b7;--marker:#fdb579;
+  --trace-grid:#43524b;--trace-axis:#869c80;--trace-ink:#d7fba2;
+  --blow:#1f2429;--draw:#fafafa;--bend:#993308;--extra:#365575;
+  --blow-key:#fafaf7;--draw-key:#42474a;--bend-key:#f4dfd1;--extra-key:#dae3eb;
+  --rail:#282a2b;--stamp:#fffdf9;
+}
+:root[data-skin=studio]{
+  color-scheme:dark;--bg:#0e1015;--paper:#191c24;--keycap:#242933;--ink:#f2f4fc;
+  --muted-strong:#b2b9cb;--line:#373d4a;--green:#63ebbc;--mint:#193f39;--orange:#ffe096;
+  --action:#70edbf;--on-action:#0f221d;--cut:3px;--radius:4px;
+  --screen:#0b0f14;--read:#b5ffe5;--dim:#a3b4c0;--marker:#68eebd;
+  --trace-grid:#26323e;--trace-axis:#3f8b78;--trace-ink:#69fac8;
+  --blow:#95f9d9;--draw:#d5c6ff;--bend:#ffcc83;--extra:#96c9ff;
+  --blow-key:#194339;--draw-key:#383052;--bend-key:#3b3026;--extra-key:#203147;
+  --rail:#0b0e13;--stamp:#f0f4ff;
+}
+:root[data-skin=blues]{
+  color-scheme:light;--bg:#39221f;--paper:#f6eed7;--keycap:#fbf5e4;--ink:#39231b;
+  --muted-strong:#68503a;--line:#c2ad82;--green:#8e2e22;--mint:#efdcbe;--orange:#ac3923;
+  --action:#85261f;--on-action:#fff0c9;--cut:3px;--radius:5px;
+  --screen:#3b201e;--read:#fff0c3;--dim:#e6cba6;--marker:#fac46d;
+  --trace-grid:#64403a;--trace-axis:#ba905d;--trace-ink:#ffd47b;
+  --blow:#842c22;--draw:#194e50;--bend:#724215;--extra:#59455b;
+  --blow-key:#f9ecd2;--draw-key:#dde7d7;--bend-key:#efe0bd;--extra-key:#ede2da;
+  --rail:#4c261b;--stamp:#ffe0a7;
+}
+:root:is([data-skin=alloy],[data-skin=studio],[data-skin=blues]){
+  --muted:var(--muted-strong);--peach:var(--mint);--shadow:none;
+  & body{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+  & .wordmark{display:flex;align-items:center;gap:6px;line-height:1;color:var(--ink);
+    font-size:clamp(21px,2.1vw,34px);font-weight:900;letter-spacing:-.04em;white-space:nowrap}
+  & .wordmark svg{width:1.25em;height:1em;color:var(--action)}
+  & .section-title h2{font-size:clamp(13px,1.12vw,19px);letter-spacing:0;font-weight:650}
+  & .section-title #boardSubtitle{display:none}
+  & .legend i{border-radius:1px;background:var(--blow)}
+  & .legend i.draw{background:var(--draw-key)}
+  & .legend i.bend{background:var(--bend)}
+  & .legend i.extra{background:var(--extra)}
+  & .legend span{font-size:11px;font-weight:600}
+  & .panel,& .card,& .settings-toggle,& .drawer-actions button{
+    color:var(--ink);background:var(--paper);border-color:var(--line);border-radius:var(--radius);box-shadow:none}
+  & .settings-toggle-action{color:var(--green)}
+  & .drawer-actions button{background:var(--keycap)}
+  & .language-picker{--lang-fg:var(--green);--lang-tint:var(--mint);--lang-over:var(--keycap)}
+  & #language{border-radius:var(--cut);border:1px solid var(--line);background:var(--keycap);color:var(--ink)}
+  & #language[aria-expanded=true],& #language:hover{border-color:var(--green);color:var(--green)}
+  & #languageMenu,& #languageMenu button{border-radius:var(--cut);border-color:var(--line)}
+  & #languageMenu button:hover{background:var(--mint)}
+  & .field select,& .step-btn,& .secondary-btn,& .segment{
+    border-radius:var(--cut);background-color:var(--keycap);border-color:var(--line);color:var(--ink)}
+  & .field select:hover,& .step-btn:hover,& .secondary-btn:hover{border-color:var(--green)}
+  & .secondary-btn[aria-pressed=true],& .mic-btn.is-live{color:var(--paper);background:var(--green);border-color:var(--green)}
+  & .mic-btn{border-radius:var(--cut);color:var(--on-action);background:var(--action);box-shadow:none}
+  & .mic-btn:hover{filter:brightness(1.06)}
+  & .mic-note.error{color:var(--green)}
+  & .map-toolbar{border-color:var(--line)}
+  & .segment{gap:0;padding:2px}
+  & .segment button{border-radius:calc(var(--cut) - 1px);color:var(--muted-strong)}
+  & .segment button[aria-pressed=true]{background:var(--ink);color:var(--paper);box-shadow:none}
+  & .segment button:hover:not([aria-pressed=true]){background:var(--mint);color:var(--green)}
+  & .position-description strong,& .context-key{color:var(--green);background:transparent;padding:2px 0}
+  & .beat{background:var(--line);border-radius:1px}
+  & .beat.accent{background:var(--muted-strong)}
+  & .beat.is-on{background:var(--action);box-shadow:none}
+  & .metro-bpm b{letter-spacing:-.035em}
+  & .panel-heading small{letter-spacing:0;font-size:11px}
+  & .step-btn:hover,& #drawerClose:hover{color:var(--green)}
+  & #skinMenu button:hover{background:var(--mint)}
+  & .range{accent-color:var(--green)}
+  & .pitch-area{background:var(--screen);border-radius:var(--cut);gap:0}
+  & .pitch-inline,& .pitch-trace{border:0;border-radius:inherit;background:transparent;color:var(--read)}
+  & .pitch-inline :is(.eyebrow,.pitch-top,.frequency small,.pitch-match,.inline-tolerance,.pitch-feedback small,.live-state,.octave,.tuner-ticks span),
+  & .pitch-trace .history-head{color:var(--dim);letter-spacing:0}
+  & .pitch-inline-reading{border-color:var(--trace-grid)}
+  & .pitch-inline :is(.live-note-aux,.inline-tolerance output){color:var(--marker)}
+  & .pitch-inline[data-quality=idle] .pitch-feedback strong{color:var(--read)}
+  & .tuner-track{border-radius:0;background:repeating-linear-gradient(90deg,var(--dim) 0 1px,transparent 1px 2%)}
+  & .tuner-center{background:var(--read)}
+  & .needle{background:var(--marker);box-shadow:none}
+  & .needle:before{background:var(--marker);border-color:var(--screen)}
+  & .inline-tolerance input{accent-color:var(--marker)}
+  & #board .harp-rail{background:var(--rail);box-shadow:none;border:1px solid var(--rail);border-radius:var(--cut)}
+  & #board .hole-id{background:transparent;color:var(--stamp);border:0;box-shadow:none;border-radius:var(--cut)}
+  & #board .spatial-label.rail{color:var(--stamp);text-shadow:none}
+  & #board .spatial-label.standard{color:var(--blow)}
+  & #board .spatial-label.bend{color:var(--bend)}
+  & #board .note-cell{--face:var(--blow);--pad:var(--blow-key);
+    border-radius:var(--cut);border:1px solid color-mix(in srgb,var(--face) 26%,var(--pad));
+    background:var(--pad);color:var(--face);box-shadow:none;font-weight:750}
+  & #board .note-cell.draw-side{--face:var(--draw);--pad:var(--draw-key)}
+  & #board .note-cell.bend{--face:var(--bend);--pad:var(--bend-key)}
+  & #board .note-cell.extra{--face:var(--extra);--pad:var(--extra-key)}
+  & #board .cell-secondary{opacity:.9}
+  & #board .note-cell:is(.is-sounding,.is-live){
+    background:var(--action)!important;color:var(--on-action)!important;outline:2px solid var(--on-action);
+    outline-offset:-3px;box-shadow:none!important;transform:none}
+  & :is(button,input,select):focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  & #board .note-cell:focus-visible{outline-offset:-2px;outline-color:currentColor}
+  & .pitch-inline input:focus-visible{outline-color:var(--marker)}
+  & ::selection{color:var(--on-action);background:var(--action)}
+}
+@media(hover:hover){
+  html[data-skin]:not([data-skin=classic]) #board .note-cell:hover:not(.is-live,.is-sounding){border-color:currentColor;filter:brightness(1.045)}
+}
+@media(min-width:861px) and (min-height:561px){
+  html[data-skin]:not([data-skin=classic]) .pitch-trace{border-left:1px solid var(--trace-grid);border-radius:0}
+}
+@media(min-width:1141px) and (min-height:700px){
+  html[data-skin]:not([data-skin=classic]){
+    & .pitch-trace .history-head,& .pitch-inline :is(.pitch-match,.eyebrow,.live-state,.inline-tolerance){font-size:11px}
+    & .field label,& .map-context,& .segment button,& .mix,& .toolbar-title{font-size:12px}
+    & .field select,& .mic-btn,& #metroBtn{font-size:14px}
+    & .pitch-inline .pitch-feedback strong{font-size:13px}
+    & .panel-heading strong,& #inst-title{font-size:16px}
+    & .position-description span,& .sound-status{font-size:11px}
+  }
+}
+@media(max-width:1130px){
+  html[data-skin]:not([data-skin=classic]) .section-title h2{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+}
+@media(max-width:860px),(max-height:560px){
+  html[data-skin]:not([data-skin=classic]) .sidebar{background:var(--paper)}
+  html[data-skin]:not([data-skin=classic]) .drawer-actions{background:var(--paper);box-shadow:0 0 0 10px var(--paper)}
+}
+
+/* Alloy — inset display and moulded, two-level keycaps. */
+:root[data-skin=alloy]{
+  & .panel,& .card{border-color:#b9bcb9;box-shadow:inset 0 1px 0 #fff,0 2px 3px #1a212328}
+  & .wordmark{letter-spacing:-.04em}
+  & .field select,& .step-btn,& #language,& .secondary-btn,& #skinToggle{
+    box-shadow:inset 0 1px #fff9,0 1px 1px #262c2a35}
+  & .mic-btn{box-shadow:inset 0 1px #ffb27e,0 2px 0 #a2340b,0 3px 3px #0002}
+  & .pitch-area{box-shadow:inset 0 2px 6px #111915bb,0 1px 1px #fff;border:3px solid #181e1b}
+  & .pitch-trace{background-image:repeating-linear-gradient(to right, transparent 0 calc(14.2857% - 1px),#bddfaf13 calc(14.2857% - 1px) 14.2857%)}
+  & .metro-bpm b,& .frequency strong,& .pitch-feedback small,& .mix output{font-family:Consolas,monospace}
+  & .legend i{outline:1px solid #0003;background:#fff}
+  & .legend i.draw{background:#41474b}
+  & .legend i.bend{background:var(--orange)}
+  & .legend i.extra{background:var(--extra)}
+  & #board .note-cell.core-note{box-shadow:inset 0 1px #fff5,inset 0 -2px #0002,0 1px 1px #13161733}
+  & #board .note-cell.extended-note{border:1px solid transparent;box-shadow:inset 0 -2px #0001}
+  & #board .note-cell.core-note.draw-side{border-color:#34373a}
+  & #board .harp-rail{background:radial-gradient(#111 1px,transparent 1.2px) 0 0/4px 4px,#303334;box-shadow:inset 0 2px 5px #000b,0 1px #fff}
+  & #board .hole-id{font-family:Consolas,monospace;background:#17191a;box-shadow:inset 0 1px 3px #000c,0 1px #ffffff40;color:#ff955e}
+  & .range{accent-color:#414548}
+  & .range#tempo{accent-color:#d3430e}
+  & .panel-heading strong{display:flex;align-items:center;gap:8px}
+  & .panel-heading strong:before{content:"";width:8px;height:8px;background:var(--action);border-radius:50%;box-shadow:inset 0 1px #0003}
+}
+@media(min-width:861px) and (min-height:561px){
+  :root[data-skin=alloy]{
+    & .layout{gap:10px}
+    & .sidebar{gap:10px}
+    & .card{background:linear-gradient(135deg,#ebebe8,#dcdedc)}
+    & #board .note-cell.core-note:before{
+      content:"";position:absolute;left:9%;top:17%;height:8%;width:10%;border-radius:1px;background:var(--orange)}
+    & #board .note-cell.draw-side:before{top:auto;bottom:17%;background:#d3d9da}
+    & .field select{font-weight:650}
+    & .range{appearance:none;height:20px;background:linear-gradient(#6e7373,#353b3c) center/100% 4px no-repeat}
+    & .range::-webkit-slider-thumb{appearance:none;background:linear-gradient(90deg,#3a3c40 44%,#fff 44% 56%,#3a3c40 56%);
+      width:18px;height:19px;border:1px solid #141719;border-radius:3px;box-shadow:0 2px 2px #0004}
+    & #tempo::-webkit-slider-thumb{background:linear-gradient(90deg,#f4571e 44%,#341f19 44% 56%,#f4571e 56%);border-color:#a33b15}
+  }
+}
+
+/* Studio — a right-hand mixer, backlit pads, and an oscilloscope grid. */
+:root[data-skin=studio]{
+  & .wordmark span span{color:var(--green);font-weight:450}
+  & .wordmark svg{display:none}
+  & .wordmark{letter-spacing:-.035em}
+  & .segment{background:#101217;border-color:#101217}
+  & .segment button[aria-pressed=true]{background:#3c4253;color:#fff}
+  & .pitch-area{background-color:var(--screen);border:1px solid var(--line)}
+  & .pitch-trace{background-image:radial-gradient(#29303b 0.75px,transparent 1px);background-size:10px 10px}
+  & .pitch-trace .history-head{color:#d1dcea}
+  & .tuner-track{background:repeating-linear-gradient(90deg,transparent 0 calc(2% - 2px),var(--screen) calc(2% - 2px) 2%),
+      linear-gradient(90deg,#ba95ff,#686e9b 30%,#63ebbc 49% 51%,#686e9b 70%,#ba95ff)}
+  & .beat.accent{background:var(--green)}
+  & .beat.is-on{background:var(--orange)}
+  & .metro-bpm b,& .mix output,& .note-big,& .frequency{color:var(--green)}
+  & .legend i.draw{background:var(--draw)}
+  & #board .hole-id{font-family:Consolas,monospace;font-weight:500}
+  & #board .harp-rail:before,& #board .harp-rail:after{display:none}
+  & #board .spatial-label.draw-label{color:var(--draw)}
+  & #board .note-cell.extended-note{border-color:transparent}
+  & #board .note-cell.core-note{border-color:transparent;box-shadow:inset 0 1px var(--face)}
+  & #board .note-cell.core-note.draw-side{box-shadow:inset 0 -1px var(--face)}
+  & #board .note-cell.is-sounding{background:var(--face)!important;color:#101218!important}
+  & .mic-note.error{color:#ffafa6}
+  & .range{accent-color:#77dbbb}
+  & .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23b5bbd0' stroke-width='2'/%3E%3C/svg%3E")}
+}
+@media(min-width:861px) and (min-height:561px){
+  :root[data-skin=studio]{
+    & .layout{grid-template-columns:minmax(0,1fr) clamp(232px,22vw,350px);gap:0}
+    & .sidebar{grid-area:1/2;gap:1px;background:var(--line);border-left:1px solid var(--line)}
+    & .sidebar .panel{border:0;border-radius:0}
+    & .content{grid-area:1/1}
+    & .card{background:#12151c;border:1px solid #232732;border-right:0;border-radius:0}
+    & .pitch-area{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
+    & .mix{border-top:1px solid var(--line);padding-top:9px}
+    & .metro-bpm b{font-size:36px;font-weight:550}
+    & .map-toolbar{border:0;padding-top:0}
+    & .segment button{font-weight:600}
+    & #board .hole-id{border-inline:1px solid #303644}
+  }
+}
+/* Blues — ivory stock, oxblood ink, inked numerals and brass reeds. */
+:root[data-skin=blues]{
+  & body{font-family:Georgia,"Songti SC",SimSun,"Microsoft YaHei",serif;background:
+    repeating-linear-gradient(100deg,#ffffff03 0 1px,transparent 1px 6px),var(--bg)}
+  & .wordmark{font:italic bold clamp(24px,2.35vw,39px)/1 Georgia,serif;color:var(--green);letter-spacing:-.045em}
+  & .wordmark svg{display:none}
+  & .wordmark:after{content:"";display:block;width:1.3em;height:.42em;
+    background:linear-gradient(currentColor,currentColor) left 50%/100% 1.5px no-repeat,
+      linear-gradient(currentColor,currentColor) left top/75% 1px no-repeat,
+      linear-gradient(currentColor,currentColor) left bottom/75% 1px no-repeat}
+  & .section-title h2,& .panel-heading strong{font-weight:800}
+  & .panel,& .card{border:1px solid #b99357;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px var(--line)}
+  & .panel-heading{border-bottom:3px double var(--line);padding-bottom:6px}
+  & .pitch-area{background:linear-gradient(#4f2924,#38201e);box-shadow:inset 0 0 0 2px #b98a44,inset 0 0 0 4px var(--screen),inset 0 0 0 5px #98753f}
+  & .pitch-trace .history-head,& .pitch-inline :is(.eyebrow,.live-state,.tuner-ticks span,.pitch-feedback,.pitch-bottom),
+  & .field select,& .legend,& .map-context,& #skinMenu,& .language-picker,& .settings-toggle,& .mix{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+  & .needle:before{border-radius:0;transform:translateX(-50%) rotate(45deg);top:-2px}
+  & .range{accent-color:#883324}
+  & .mic-btn{box-shadow:inset 0 0 0 2px var(--action),inset 0 0 0 3px #dcaa77}
+  & .beat{height:6px;background:#cebd95}
+  & .beat.accent{background:#72502e}
+  & .beat.is-on{background:var(--action)}
+  & .segment{background:transparent;border:0;padding:0}
+  & .segment button{border-radius:0;border-bottom:2px solid transparent}
+  & .segment button[aria-pressed=true]{color:var(--green);border-color:currentColor;background:transparent}
+  & .legend i{transform:rotate(45deg);margin-inline:2px;width:7px;height:7px}
+  & .legend i.draw{background:var(--draw)}
+  & .map-toolbar{border-top:3px double var(--line)}
+  & #board .jianpu-digit,& #board .hole-id,& .metro-bpm b{font-family:"Times New Roman","Songti SC",serif;font-variant-numeric:lining-nums tabular-nums}
+  & #board .note-cell{border-radius:0;background:transparent;border:0;border-block:1px solid var(--line)}
+  & #board .note-cell.core-note{background:var(--pad);border-block:2px solid var(--face)}
+  & #board .note-cell.extra{border-style:dashed;color:var(--extra);background:var(--extra-key)}
+  & #board .harp-rail{background:linear-gradient(#f4daa3,#b98a49 12%,#dfba77 20%,#edcf8f 55%,#c49a54 88%,#ffecb2);
+    border:2px solid #86562c;border-radius:6px;box-shadow:0 2px 3px #44271044}
+  & #board .hole-id{color:#ffeabc;background:linear-gradient(#301914,#573022);
+    box-shadow:inset 0 2px 2px #130906,0 1px #fff7c4;border-radius:12% / 22%;font-weight:700}
+  & #board .harp-rail:before,& #board .harp-rail:after{background:#56311a;box-shadow:none}
+  & #board .spatial-label.rail{color:#4a2318}
+  & #board .spatial-label.draw-label{color:var(--draw)}
+  & #board .note-cell:hover{background-color:var(--mint)}
+}
+@media(max-width:860px),(max-height:560px){
+  :root[data-skin=blues] .card{box-shadow:none}
+  :root[data-skin=blues] .pitch-area{box-shadow:inset 0 0 0 1px #b98a44}
+}
+
+/* Keep octave dots clear of the key edges when both labels are visible. */
+html[data-skin]:not([data-skin=classic]) #board[data-display=both] .cell-note:has(.above){
+  padding-top:calc(var(--digit-size)*.4);gap:calc(var(--digit-size)*.15)}
+@media(max-height:450px){
+  html[data-skin]:not([data-skin=classic]) #board[data-display=both] .cell-note:has(.above){gap:0;padding-top:3px}
+  html[data-skin=blues] #board .note-cell{border-width:0}
+}
+@media(min-width:561px){
+  html[data-skin]:not([data-skin=classic]) .pitch-inline .tuner-ticks span{font-size:10px}
+}
+@media(min-width:861px) and (min-height:561px){
+  html[data-skin=classic] .section-title p{font-size:12px}
+}
+@media(prefers-color-scheme:light){
+  html[data-skin=classic] .segment button:not([aria-pressed=true]){color:#486259}
+}
+@media(max-width:400px){
+  #quickBeat{min-width:0}
+  .settings-toggle-action{gap:2px}
+}
 </style>
 </head>
 <body>
@@ -1134,8 +1464,28 @@ footer.footer{padding:10px 0 14px}
   <div class="content">
     <section class="card" aria-labelledby="board-title">
       <div class="section-title">
+        <div class="wordmark" aria-label="HarpLab" lang="en">
+          <svg aria-hidden="true" viewBox="0 0 38 28" fill="currentColor"><path d="M2 9 7 6v16l-5-3zm7-4 5-3v24l-5-3zm7-3 5 3v18l-5 3zm7 4 5 3v10l-5 3zm7 4 6 3v2l-6 3z"/></svg>
+          <span>Harp<span>Lab</span></span>
+        </div>
         <div><div class="eyebrow" data-i18n="mapLabel">交互音位图</div><h2 id="board-title" data-i18n="boardTitle">10 孔布鲁斯口琴音位图</h2><p id="boardSubtitle">麦克风自动识别音符并在音位图标出同音位置；轻点音格试听，按住持续发声。</p></div>
         <div class="legend"><span><i></i><span data-i18n="blow">吹音</span></span><span><i class="draw"></i><span data-i18n="draw">吸音</span></span><span><i class="bend"></i><span data-i18n="bend">压音</span></span><span><i class="extra"></i><span data-i18n="extra">超吹 / 超吸</span></span></div>
+        <div id="skinPicker">
+          <button type="button" id="skinToggle" aria-haspopup="menu" aria-controls="skinMenu" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21.5 11c0 3.8-2.4 4.6-5 4.6h-1.8c-1.4 0-2 1.2-1.4 2.4 1 2 .2 3.5-2 3.5C6.1 21.5 2 17.2 2 12 2 6.6 6.6 2.5 12.2 2.5c5.1 0 9.3 3.7 9.3 8.5Z"/>
+              <g fill="currentColor" stroke="none"><circle cx="7" cy="13" r="1.45"/><circle cx="8.5" cy="8.5" r="1.45"/><circle cx="13" cy="6.9" r="1.45"/><circle cx="17" cy="10" r="1.45"/></g>
+            </svg>
+            <span data-i18n="style">外观</span>
+            <svg class="chevron" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+          </button>
+          <div role="menu" id="skinMenu" data-aria="switchStyle" hidden>
+            <button type="button" role="menuitemradio" tabindex="-1" data-choice="alloy"><i aria-hidden="true"></i><span data-i18n="alloy"></span></button>
+            <button type="button" role="menuitemradio" tabindex="-1" data-choice="studio"><i aria-hidden="true"></i><span data-i18n="studio"></span></button>
+            <button type="button" role="menuitemradio" tabindex="-1" data-choice="blues"><i aria-hidden="true"></i><span data-i18n="blues"></span></button>
+            <button type="button" role="menuitemradio" tabindex="-1" data-choice="classic"><i aria-hidden="true"></i><span data-i18n="classic"></span></button>
+          </div>
+        </div>
       </div>
       <div class="pitch-area">
       <div class="pitch-inline" id="pitchPanel" data-quality="idle" data-aria="pitchAria" aria-label="自动音高识别与音准分析">
@@ -1618,6 +1968,12 @@ Public License instead of this License.
     "pageTitle": "HarpLab v1.0 · 10 孔布鲁斯口琴练习室",
     "description": "离线口琴练习室，包含音准检测、交互式音位图和节拍器。",
     "language": "界面语言",
+    "style": "外观",
+    "switchStyle": "切换风格",
+    "alloy": "合金白",
+    "studio": "夜间录音台",
+    "blues": "复古蓝调",
+    "classic": "经典原版",
     "autoLanguage": "跟随浏览器",
     "kicker": "调性 · 把位 · 节拍",
     "summary": "10 孔布鲁斯 · {0} 调 · 第 {1} 把位",
@@ -1754,6 +2110,12 @@ Public License instead of this License.
     "pageTitle": "HarpLab v1.0 · 10-Hole Blues Harmonica",
     "description": "Offline harmonica practice with a tuner, interactive note map and metronome.",
     "language": "Language",
+    "style": "Style",
+    "switchStyle": "Switch style",
+    "alloy": "Alloy",
+    "studio": "Studio",
+    "blues": "Vintage Blues",
+    "classic": "Classic",
     "autoLanguage": "Browser default",
     "kicker": "Key · Position · Tempo",
     "summary": "{0} harp · Pos. {1}",
@@ -1888,6 +2250,62 @@ Public License instead of this License.
   }
 };
   const localePicker=$("language");
+  // All four finishes share a single board, transport, and audio graph.
+  const skinPicker=$("skinPicker"),skinToggle=$("skinToggle"),skinMenu=$("skinMenu");
+  const finishes=[...skinMenu.querySelectorAll("[data-choice]")];
+  let skin=finishes.some(b=>b.dataset.choice===saved.skin)?saved.skin:"alloy";
+  function paintSkin(){
+    document.documentElement.dataset.skin=skin;
+    skinToggle.title=t("switchStyle")+" · "+t(skin);
+    skinToggle.setAttribute("aria-label",skinToggle.title);
+    for(const b of finishes)b.setAttribute("aria-checked",String(b.dataset.choice===skin));
+    const chrome={alloy:"#dededb",studio:"#101218",blues:"#efe4c8"};
+    for(const meta of document.querySelectorAll('meta[name="theme-color"]'))
+      meta.content=chrome[skin]||(meta.media?"#111819":"#f4f2eb");
+  }
+  function closeSkins(restore=false){
+    if(skinMenu.hidden)return;
+    skinMenu.hidden=true;
+    skinToggle.setAttribute("aria-expanded","false");
+    if(restore)skinToggle.focus({preventScroll:true});
+  }
+  function openSkins(index=finishes.findIndex(b=>b.dataset.choice===skin)){
+    skinMenu.hidden=false;
+    skinToggle.setAttribute("aria-expanded","true");
+    finishes[index].focus({preventScroll:true});
+  }
+  skinToggle.addEventListener("click",()=>skinMenu.hidden?openSkins():closeSkins(true));
+  for(const b of finishes)b.addEventListener("click",()=>{
+    closeSkins(true);
+    if(b.dataset.choice===skin)return;
+    skin=b.dataset.choice;
+    paintSkin();
+    fitBoard();
+    setupCanvas();
+    persist();
+  });
+  skinPicker.addEventListener("keydown",event=>{
+    const key=event.key;
+    if(skinMenu.hidden){
+      if(key==="ArrowDown"||key==="ArrowUp"){
+        event.preventDefault();openSkins(key==="ArrowDown"?0:finishes.length-1);
+      }
+      return;
+    }
+    if(key==="Tab"){closeSkins(true);return}
+    if(key==="Escape"){
+      event.preventDefault();event.stopPropagation();closeSkins(true);return;
+    }
+    const i=finishes.indexOf(document.activeElement),n=finishes.length;
+    const next={ArrowDown:(i+1)%n,ArrowUp:(i+n-1)%n,Home:0,End:n-1}[key];
+    if(Number.isInteger(next)){event.preventDefault();finishes[next].focus()}
+  });
+  function outsideSkinPicker(event){
+    if(!skinPicker.contains(event.target))closeSkins();
+  }
+  document.addEventListener("pointerdown",outsideSkinPicker);
+  document.addEventListener("focusin",outsideSkinPicker);
+  window.addEventListener("blur",()=>closeSkins());
   const supported=["zh-CN","en"];
   let preference=supported.includes(saved.language)?saved.language:"auto";
   function resolveLocale(){
@@ -1920,6 +2338,7 @@ Public License instead of this License.
     document.title=t("pageTitle");
     document.querySelector('meta[name="description"]').content=t("description");
     paintLanguage();
+    paintSkin();
     for(const node of document.querySelectorAll("[data-i18n]"))node.textContent=t(node.dataset.i18n);
     for(const node of document.querySelectorAll("[data-aria]"))node.setAttribute("aria-label",t(node.dataset.aria));
     for(const [el,{id,args}] of statuses)el.textContent=id?t(id,...args):"";
@@ -2177,7 +2596,7 @@ Public License instead of this License.
     E.mapModeHint.textContent=t("mapHint");
     E.board.dataset.display=notation;
   }
-  function persist(){ $safeStore.set({language:preference,base,bpm,tolerance,position,notation,sampleVolume,accidental,meter,division,clickVolume}) }
+  function persist(){ $safeStore.set({language:preference,skin,base,bpm,tolerance,position,notation,sampleVolume,accidental,meter,division,clickVolume}) }
   function createNote(id,hole,kind,midi,description){
     return {id,hole,kind,midi,description};
   }
@@ -2239,7 +2658,7 @@ Public License instead of this License.
     const labels=[
       {row:blowRow,text:t("rowBlow"),kind:"standard"},
       {row:holeRow,text:t("rowRail"),kind:"rail"},
-      {row:drawRow,text:t("rowDraw"),kind:"standard"}
+      {row:drawRow,text:t("rowDraw"),kind:"standard draw-label"}
     ];
     for(let step=1;step<=upperMax;step++){
       const text=step===1?t("rowUpper"):t("rowBlowBend",step);
@@ -2969,6 +3388,7 @@ Public License instead of this License.
   const sidebarEl=$("sidebar"),settingsToggle=$("settingsToggle");
   function setDrawer(open){
     closeLanguage();
+    closeSkins();
     if(!sidebarEl||!settingsToggle)return;
     sidebarEl.inert=mqMobile.matches&&!open;
     sidebarEl.classList.toggle("is-open",open);
@@ -2989,6 +3409,8 @@ Public License instead of this License.
           anchor=document.querySelector(".map-context");
     if(!bar||!sidebarEl||!card||!anchor)return;
     setDrawer(false);
+    closeSkins();
+    document.querySelector(mqMobile.matches?".compact-bar":".section-title").append(skinPicker);
     if(mqMobile.matches)sidebarEl.insertBefore(bar,sidebarEl.querySelector(".panel"));
     else card.insertBefore(bar,anchor);
     queueFit();

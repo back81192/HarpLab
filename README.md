@@ -1,14 +1,16 @@
 # HarpLab
 
-**[在线练习](https://back81192.github.io/HarpLab/)** · [下载离线版](https://github.com/back81192/HarpLab/releases/download/v1.0/HarpLab_Offline_v1.0.html) · [所有版本](https://github.com/back81192/HarpLab/releases) · [English](README.en.md) · [GPL-2.0-only](LICENSE)
+**[在线练习](https://back81192.github.io/HarpLab/)** · [经典离线版 v1.0](https://github.com/back81192/HarpLab/releases/download/v1.0/HarpLab_Offline_v1.0.html) · [所有版本](https://github.com/back81192/HarpLab/releases) · [English](README.en.md) · [GPL-2.0-only](LICENSE)
 
 HarpLab 是为 **10 孔布鲁斯口琴（Richter 排列）** 设计的练习工具。点击音格听参考音，用麦克风对照自己的音准，再打开节拍器练习节奏。可以直接在线使用，也可以下载包含全部音色的 HTML 文件离线练习。
 
 ![HarpLab 中文界面，左侧设置调性、把位与节拍，右侧查看音准和吹吸音位](docs/harplab-zh.png)
 
+点右上角的 **外观** 切换合金白、夜间录音台、复古蓝调或经典原版。手机上点顶部的调色板图标。切换时节拍器继续运行，浏览器会记住你的选择。
+
 ## 第一次练习
 
-1. [打开 HarpLab 在线版](https://back81192.github.io/HarpLab/)，无需安装。想离线练习时，[下载 HarpLab v1.0](https://github.com/back81192/HarpLab/releases/download/v1.0/HarpLab_Offline_v1.0.html)，用浏览器打开保存的 HTML 文件即可。
+1. [打开 HarpLab 在线版](https://back81192.github.io/HarpLab/)，无需安装。要离线使用全部风格，请[下载最新版 ZIP](https://github.com/back81192/HarpLab/archive/refs/heads/main.zip)，解压后用浏览器打开 `index.html`。
 2. 选好手中口琴的调性和把位。以 C 调第一把位为例，按住 **4 孔吹音** 听 C5，松开后再吹自己的口琴。
 3. 点击「启用麦克风」并允许访问。观察音高指针和最近约 7 秒的曲线，让指针靠近中央。麦克风只测音高，同音的多个位置会一起高亮。
 4. 试试 80 BPM、4/4 拍，每拍交替吹吸第 4 孔。把「节拍音量」调到 0%，可以只看拍点练习。

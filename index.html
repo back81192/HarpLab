@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
 HarpLab Offline v1.0
+Modified 2026-12-19: Glacier, Titanium and Cassette finishes with a curved tuning scale.
 Modified 2026-12-19: switchable instrument panels with local preference storage.
 Modified 2026-12-18: Simplified Chinese and English localization.
 Modified 2026-12-18: dedicated 10-hole Richter blues harmonica.
@@ -1116,7 +1117,7 @@ footer.footer{padding:10px 0 14px}
   --blow-key:#f9ecd2;--draw-key:#dde7d7;--bend-key:#efe0bd;--extra-key:#ede2da;
   --rail:#4c261b;--stamp:#ffe0a7;
 }
-:root:is([data-skin=alloy],[data-skin=studio],[data-skin=blues]){
+:root:where([data-skin]):not([data-skin=classic]){
   --muted:var(--muted-strong);--peach:var(--mint);--shadow:none;
   & body{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
   & .wordmark{display:flex;align-items:center;gap:6px;line-height:1;color:var(--ink);
@@ -1363,6 +1364,220 @@ html[data-skin]:not([data-skin=classic]) #board[data-display=both] .cell-note:ha
   #quickBeat{min-width:0}
   .settings-toggle-action{gap:2px}
 }
+/* Hardware family. Each position has a miniature panel in the selector. */
+[data-choice=glacier]{--case:#edf3fa;--glass:#b1d7f4;--pad:#fff;--pin:#2856d7;--track:#2049c8}
+[data-choice=titanium]{--case:#353637;--glass:#101314;--pad:#676765;--pin:#ffcf35;--track:#e4ae2d}
+[data-choice=cassette]{--case:#ede2ca;--glass:#fff2ca;--pad:#c55b37;--pin:#a03512;--track:#28554f}
+#skinMenu{overscroll-behavior:contain;scroll-padding-block:5px}
+@media(max-height:460px) and (min-width:465px){
+  #skinMenu:not([hidden]){display:grid;width:410px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #skinMenu button{gap:7px;min-height:46px;padding:4px 6px}
+}
+
+:root[data-skin=glacier]{
+  color-scheme:light;--bg:#c4d0dd;--paper:#ecf1f7;--keycap:#fff;--ink:#142644;--muted-strong:#465a73;
+  --line:#bac8d7;--green:#204fc2;--mint:#dae7fc;--orange:#2966ed;--action:#2259de;--on-action:white;
+  --cut:7px;--radius:13px;--screen:#d1e9f6;--read:#103059;--dim:#345374;--marker:#b22c17;
+  --trace-grid:#aecde0;--trace-axis:#6f99bb;--trace-ink:#1348bc;
+  --blow:#1548bf;--draw:#f7fbff;--bend:#62359b;--extra:#075770;
+  --blow-key:#fff;--draw-key:#365785;--bend-key:#ece7fb;--extra-key:#d6edf4;
+  --rail:#1e50cc;--stamp:white;
+  --bevel:#afbdd1;--lit:#fff;--track-well:#90a4bb;--fader:#fff;--hairline:#194ed2;
+}
+:root[data-skin=titanium]{
+  color-scheme:dark;--bg:#111212;--paper:#28292a;--keycap:#383a3b;--ink:#f6f4ea;--muted-strong:#c6c6c2;
+  --line:#494b4b;--green:#ffd25a;--mint:#4a4023;--orange:#ffbd26;--action:#ffca36;--on-action:#211c11;
+  --cut:4px;--radius:7px;--screen:#11130f;--read:#ffda72;--dim:#d4c89e;--marker:#ffca39;
+  --trace-grid:#3e3928;--trace-axis:#827341;--trace-ink:#ffcf58;
+  --blow:#fff0bd;--draw:#dce6f5;--bend:#ffd692;--extra:#a4dfcd;
+  --blow-key:#5c5031;--draw-key:#414952;--bend-key:#433426;--extra-key:#243e39;
+  --rail:#17181a;--stamp:#ffcf49;
+  --bevel:#101111;--lit:#ffffff28;--track-well:#111212;--fader:#4b4c4d;--hairline:#ffc43e;
+}
+:root[data-skin=cassette]{
+  color-scheme:light;--bg:#b9a88d;--paper:#f0e6d1;--keycap:#fcf6e9;--ink:#322f29;--muted-strong:#635649;
+  --line:#c5b599;--green:#a03414;--mint:#f8d8b8;--orange:#d84918;--action:#ba3d13;--on-action:#fffaf1;
+  --cut:5px;--radius:12px;--screen:#fff1c6;--read:#382c23;--dim:#63543b;--marker:#a63212;
+  --trace-grid:#e1ca95;--trace-axis:#af8652;--trace-ink:#af3610;
+  --blow:#8e2f12;--draw:#e9f5e7;--bend:#744011;--extra:#255658;
+  --blow-key:#fff8e8;--draw-key:#32605a;--bend-key:#f3d5a7;--extra-key:#c9ded1;
+  --rail:#35332a;--stamp:#fff1cc;
+  --bevel:#ac9a7c;--lit:#fffdf6;--track-well:#62594e;--fader:#434039;--hairline:#ffe8c9;
+}
+
+:root:is([data-skin=glacier],[data-skin=titanium],[data-skin=cassette]){
+  & .panel,& .card{box-shadow:inset 0 1px var(--lit),0 2px 1px var(--bevel),0 4px 8px #15181917}
+  & .pitch-area{border:2px solid var(--track-well);box-shadow:inset 0 2px 6px #111d2826,0 1px var(--lit)}
+  & .pitch-inline .note-big,& .pitch-inline .frequency strong,& .metro-bpm b,& .mix output{
+    font-variant-numeric:tabular-nums;font-family:Consolas,"SFMono-Regular",monospace}
+  & .needle:before{background:var(--marker);border-radius:1px;clip-path:polygon(0 0,100% 0,50% 100%);border:0}
+  & .tuner-track{background:repeating-linear-gradient(to right,var(--dim) 0 1px,transparent 1px 2%),
+    repeating-linear-gradient(to right,var(--dim) 0 2px,transparent 2px 10%);opacity:.88}
+  & .live-state.active .live-dot{background:var(--marker)}
+  & .mic-btn,& .secondary-btn,& .step-btn,& .field select,& #language,& #skinToggle{
+    box-shadow:inset 0 1px #fff2,0 2px var(--bevel),0 3px 4px #15181a16}
+  & .mic-btn:active,& .step-btn:active,& .secondary-btn:active{transform:translateY(1px);box-shadow:inset 0 1px 3px #0004}
+  & .mic-btn.is-live{background:var(--ink);color:var(--paper)}
+  & .segment{background:var(--bg);box-shadow:inset 0 1px 2px #0002;border-color:var(--line)}
+  & .segment button[aria-pressed=true]{background:var(--keycap);color:var(--green);box-shadow:0 1px 2px #12162638}
+  & .segment button:not([aria-pressed=true]){color:var(--ink)}
+  & .map-toolbar{border-top:0;padding-top:2px}
+  & #board .note-cell{font-weight:750}
+  & #board .note-cell.core-note{border:1px solid color-mix(in srgb,var(--pad) 72%,var(--bevel));
+    background:linear-gradient(#fff1,#00000005),var(--pad);box-shadow:inset 0 1px #ffffff38,inset 0 -2px #0001,0 1.5px var(--bevel),0 2px 3px #1112}
+  & #board .note-cell.extended-note{border:1px solid color-mix(in srgb,var(--face) 17%,var(--pad));box-shadow:inset 0 -1px #0001}
+  & #board .hole-id{font-family:Consolas,"SFMono-Regular",monospace;font-weight:700}
+  & #board .harp-rail:before,& #board .harp-rail:after{background:var(--stamp);box-shadow:none}
+  & .legend i{height:10px;width:10px;border-radius:2px}
+  & .beat{box-shadow:inset 0 1px 2px #0002;border-radius:3px}
+  & .beat.accent{background:var(--ink)}
+  & .beat.is-on{background:var(--action)}
+  & .range{cursor:pointer}
+}
+:root:is([data-skin=glacier],[data-skin=cassette]){
+  & .pitch-inline .pitch-feedback strong{color:var(--read)}
+  & .pitch-inline:is([data-quality=flat],[data-quality=sharp]) .pitch-feedback strong{color:var(--marker)}
+  & .pitch-inline:is([data-quality=good],[data-quality=excellent]) .pitch-feedback strong{color:#145844}
+  & .live-dot{background:var(--dim)}
+  & .legend i.draw{background:var(--draw-key)}
+}
+@supports selector(input::-webkit-slider-thumb){
+  :root:is([data-skin=glacier],[data-skin=titanium],[data-skin=cassette]){
+    & .range{appearance:none;height:21px;
+      background:linear-gradient(var(--track-well),var(--track-well)) center/100% 4px no-repeat}
+    & .range::-webkit-slider-thumb{appearance:none;width:21px;height:19px;border-radius:4px;
+      background:linear-gradient(90deg,transparent 43%,var(--hairline) 43% 57%,transparent 57%),var(--fader);
+      border:1px solid var(--bevel);box-shadow:inset 0 1px #fff4,0 1px 2px #0003}
+    & #tempo{background:linear-gradient(var(--track-well),var(--track-well)) center/100% 4px no-repeat,
+      repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 5%) center/100% 14px no-repeat}
+    & #tempo::-webkit-slider-thumb{width:24px;height:21px;background:
+      linear-gradient(90deg,transparent 44%,var(--on-action) 44% 56%,transparent 56%),var(--action)}
+  }
+}
+@media(min-width:861px) and (min-height:561px){
+  :root:is([data-skin=glacier],[data-skin=titanium],[data-skin=cassette]){
+    & .layout,& .sidebar{gap:clamp(8px,1vw,15px)}
+    & .section-title h2{font-weight:600}
+    & .panel-heading strong{font-weight:750}
+    & .section-title .legend{gap:10px}
+    & .pitch-inline-meter{gap:4px}
+    & #board .note-cell.core-note:before{
+      content:"";position:absolute;top:15%;left:10%;width:8%;height:8%;border-radius:2px;background:var(--face)}
+    & #board .note-cell.core-note.draw-side:before{top:auto;bottom:15%}
+  }
+}
+
+/* Glacier — a cool LCD behind a white faceplate and cobalt key wells. */
+:root[data-skin=glacier]{
+  & .card,& .panel{background:linear-gradient(135deg,#fafcff,#e6ecf3 80%)}
+  & .wordmark{font-weight:760;letter-spacing:-.045em}
+  & .wordmark span span{color:var(--action)}
+  & .pitch-area{background:linear-gradient(#c5deef,#e0f2fb);border-color:#a0b7cb}
+  & .pitch-trace{background-image:repeating-linear-gradient(90deg,transparent 0 calc(14.2857% - 1px),#5b8bbd22 calc(14.2857% - 1px) 14.2857%)}
+  & .tuner-center{background:#123868;width:1px}
+  & .pitch-inline-reading{border-color:#90b2ca}
+  & .segment{background:#dbe3ed}
+  & .panel-heading strong{color:var(--ink)}
+  & .metro-bpm b{color:var(--green)}
+  & .mic-btn{box-shadow:inset 0 1px #7fafff,0 2px #154092,0 4px 6px #26376b26}
+  & .step-btn{color:var(--green)}
+  & #board .harp-rail{border:1px solid #0b399b;background:linear-gradient(#3b6ff1,#1445bc);box-shadow:inset 0 1px #87b0ff,0 2px 2px #213a633b}
+  & #board .hole-id{background:#103da4;border:1px solid #113891;box-shadow:inset 0 2px 3px #0b2f77,0 1px #6e9cf9}
+  & #board .spatial-label.draw-label{color:#365785}
+  & .beat{background:#b7c8dc}
+  & .beat.accent{background:#475874}
+  & .beat.is-on{background:#1b59ed}
+  & .panel-heading strong:before{content:"";display:inline-block;vertical-align:1px;margin-right:8px;width:11px;height:9px;
+    transform:skew(-21deg);background:linear-gradient(90deg,var(--action) 0 38%,transparent 38% 60%,var(--action) 60%)}
+  & .field select{background-color:#f8fafd}
+}
+
+/* Titanium — chamfered keys, anodised fascia and a yellow level ladder. */
+:root[data-skin=titanium]{
+  & .panel,& .card{border-color:#414244;background:linear-gradient(125deg,#333536 0,#272829 62%,#242525)}
+  & .wordmark{font-weight:850;font-style:italic}
+  & .wordmark svg{color:var(--action);transform:skew(-12deg)}
+  & .wordmark span span,& .metro-bpm b{color:var(--action)}
+  & .pitch-area{border-color:#070809;box-shadow:inset 0 3px 9px #0008,0 1px #ffffff36}
+  & .pitch-trace{background-image:radial-gradient(#494127 .7px,transparent .9px);background-size:9px 9px}
+  & .tuner-track{background:repeating-linear-gradient(90deg,transparent 0 1px,#11130f 1px 3px,transparent 3px 2.5%),
+    linear-gradient(90deg,#ea7843 0 12.5%,#eab736 12.5% 42.5%,#8dcda9 42.5% 57.5%,#eab736 57.5% 87.5%,#ea7843 87.5%)}
+  & .needle{background:#fff}
+  & .needle:before{background:#fff}
+  & .segment{background:#1a1c1d;border-color:#181a1b}
+  & .segment button[aria-pressed=true]{color:var(--on-action);background:var(--action)}
+  & .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23e5e5dc' stroke-width='2'/%3E%3C/svg%3E")}
+  & .panel-heading strong{display:flex;align-items:center;gap:8px}
+  & .panel-heading strong:before{content:"";width:8px;height:8px;background:var(--action);border:2px solid #171819;box-shadow:0 1px #ffffff30;border-radius:50%}
+  & .mic-btn{box-shadow:inset 0 1px #ffe591,0 2px #916405,0 3px 4px #0004}
+  & .mic-btn.is-live{box-shadow:0 2px var(--bevel)}
+  & .legend i.draw{background:var(--draw)}
+  & .legend i.bend{background:#efa45a}
+  & #board .note-cell.core-note{background:linear-gradient(#ffffff0b,#00000011),var(--pad);
+    box-shadow:inset 0 1px #ffffff32,inset 0 -3px #0003,0 2px 1px #0008}
+  & #board .note-cell.core-note:before{background:var(--action)}
+  & #board .note-cell.draw-side:before{background:#e1e7ef}
+  & #board .spatial-label.draw-label{color:var(--draw)}
+  & #board .harp-rail{background:radial-gradient(#0009 1px,transparent 1px) 0 0/4px 4px,#1b1c1d;
+    border-color:#111;box-shadow:inset 0 1px 4px #000a,0 1px #ffffff36}
+  & #board .hole-id{border:1px solid #3e3e3c;background:#0f1010;box-shadow:inset 0 2px 3px #0009}
+  & .beat{background:#151718;border:1px solid #171818;box-shadow:0 1px #ffffff20}
+  & .beat.accent{background:#b79b50}
+  & .beat.is-on{background:#ffe06a}
+  & .mic-note.error{color:#ffab87}
+}
+
+/* Cassette — analogue meter, transport keys and three enamel stripes. */
+.arc-dial{display:none}
+:root[data-skin=cassette]{
+  & .wordmark{font-weight:900;letter-spacing:-.045em}
+  & .wordmark svg{display:none}
+  & .wordmark:before{content:"";width:1.35em;height:.75em;display:block;transform:skewX(-14deg);margin-inline:3px 5px;
+    background:linear-gradient(#b63519 0 28%,transparent 28% 36%,#df821c 36% 64%,transparent 64% 72%,#24655b 72%)}
+  & .panel,& .card{background:linear-gradient(160deg,#f4ecd9,#e8dcc4)}
+  & .pitch-area{background:linear-gradient(#efd9a5 0%,#fff1c9 30%,#ffefc6 80%,#f4dfae 100%);
+    border:4px solid #413c32;box-shadow:inset 0 3px 6px #4d341c42,0 1px #fff8df}
+  & .pitch-inline-reading{border-color:#cdb37f}
+  & .pitch-feedback strong,& .pitch-inline :is(.eyebrow,.pitch-top,.live-state,.frequency small),& .pitch-trace .history-head{font-weight:700}
+  & .metro-bpm b{color:#37342a;letter-spacing:-.03em}
+  & .segment{background:#ded1b9}
+  & .segment button[aria-pressed=true]{background:#3c3a31;color:#fff3d8}
+  & .field select{background-color:#f7efdf}
+  & .mic-btn{box-shadow:inset 0 1px #e58157,0 2px #6c2411,0 3px 4px #30241933}
+  & .step-btn{background:#444239;color:#fff5dc;border-color:#272722;box-shadow:inset 0 1px #fff3,0 2px #272722}
+  & #board .hole-id{color:#fff3d8;background:linear-gradient(#1d1d19,#393731);box-shadow:inset 0 2px 4px #0007,0 1px #fff3;border-radius:3px}
+  & #board .harp-rail{border:1px solid #21221e;background:linear-gradient(#565349,#3a3831 20%,#3a3831 80%,#292823);
+    box-shadow:0 1px #fff8ec}
+
+  & #board .spatial-label.draw-label{color:var(--draw-key)}
+  & #board .note-cell.core-note:before{background:#d74c1a;width:13%;height:5%;border-radius:0}
+  & #board .note-cell.core-note.draw-side:before{background:#fce1a1}
+  & .beat{background:#bcad92}
+  & .beat.accent{background:#34635c}
+  & .beat.is-on{background:#d13c0a}
+  & .panel-heading strong{letter-spacing:.01em}
+  & .needle{background:var(--marker)}
+}
+@media(min-height:561px){
+  :root[data-skin=cassette]{
+    & .tuner{height:48px}
+    & .arc-dial{display:block;position:absolute;inset:0;width:100%;height:34px;color:#513c26}
+    & .tuner-track,& .needle,& .tuner-center{display:none}
+    & .tuner-ticks span{top:34px;font-weight:700;color:#593e28}
+  }
+}
+@media(max-width:560px),(max-height:560px){
+  :root[data-skin=cassette] .pitch-area{border-width:2px}
+}
+@media(max-height:460px){
+  :root:is([data-skin=glacier],[data-skin=titanium],[data-skin=cassette]) #board .note-cell.core-note{box-shadow:0 1px var(--bevel)}
+}
+
+@media(max-width:770px) and (min-height:561px){
+  :root[data-skin=cassette] .tuner{height:29px}
+  :root[data-skin=cassette] .arc-dial{height:27px}
+  :root[data-skin=cassette] .tuner-ticks{display:none}
+}
 </style>
 </head>
 <body>
@@ -1481,6 +1696,9 @@ html[data-skin]:not([data-skin=classic]) #board[data-display=both] .cell-note:ha
           </button>
           <div role="menu" id="skinMenu" data-aria="switchStyle" hidden>
             <button type="button" role="menuitemradio" tabindex="-1" data-choice="alloy"><i aria-hidden="true"></i><span data-i18n="alloy"></span></button>
+            <button type="button" role="menuitemradio" tabindex="-1" data-choice="glacier"><i aria-hidden="true"></i><span data-i18n="glacier"></span></button>
+            <button type="button" role="menuitemradio" tabindex="-1" data-choice="titanium"><i aria-hidden="true"></i><span data-i18n="titanium"></span></button>
+            <button type="button" role="menuitemradio" tabindex="-1" data-choice="cassette"><i aria-hidden="true"></i><span data-i18n="cassette"></span></button>
             <button type="button" role="menuitemradio" tabindex="-1" data-choice="studio"><i aria-hidden="true"></i><span data-i18n="studio"></span></button>
             <button type="button" role="menuitemradio" tabindex="-1" data-choice="blues"><i aria-hidden="true"></i><span data-i18n="blues"></span></button>
             <button type="button" role="menuitemradio" tabindex="-1" data-choice="classic"><i aria-hidden="true"></i><span data-i18n="classic"></span></button>
@@ -1503,6 +1721,12 @@ html[data-skin]:not([data-skin=classic]) #board[data-display=both] .cell-note:ha
           <div class="pitch-inline-meter">
             <div class="pitch-feedback"><strong id="pitchFeedback">启用麦克风后自动检测音准</strong><small id="centsText">— cents</small></div>
             <div class="tuner" id="tunerMeter" role="meter" data-aria="tunerAria" aria-label="相对最近标准音高的偏差" aria-valuemin="-50" aria-valuemax="50" aria-valuenow="0">
+              <svg class="arc-dial" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path d="M12 20 Q200 -10 388 20" stroke="currentColor" fill="none"/>
+                <path id="dialTicks" stroke="currentColor" stroke-width="1.1" fill="none"/>
+                <path d="M162.4 5.6 Q200 4.4 237.6 5.6" stroke="#1c7163" stroke-width="3" fill="none"/>
+                <line id="dialHand" x1="200" y1="1" x2="200" y2="34" stroke="#c93212" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+              </svg>
               <div class="tuner-track"></div><div class="tuner-center"></div><div class="needle" id="needle"></div>
               <div class="tuner-ticks"><span style="left:3%">−50</span><span style="left:25%">−25</span><span style="left:50%">0</span><span style="left:75%">+25</span><span style="left:97%">+50</span></div>
             </div>
@@ -1971,6 +2195,9 @@ Public License instead of this License.
     "style": "外观",
     "switchStyle": "切换风格",
     "alloy": "合金白",
+    "glacier": "冰川银",
+    "titanium": "钛金黑",
+    "cassette": "磁带橙",
     "studio": "夜间录音台",
     "blues": "复古蓝调",
     "classic": "经典原版",
@@ -2113,6 +2340,9 @@ Public License instead of this License.
     "style": "Style",
     "switchStyle": "Switch style",
     "alloy": "Alloy",
+    "glacier": "Glacier",
+    "titanium": "Titanium",
+    "cassette": "Cassette",
     "studio": "Studio",
     "blues": "Vintage Blues",
     "classic": "Classic",
@@ -2250,16 +2480,35 @@ Public License instead of this License.
   }
 };
   const localePicker=$("language");
-  // All four finishes share a single board, transport, and audio graph.
+  // All finishes share a single board, transport, and audio graph.
   const skinPicker=$("skinPicker"),skinToggle=$("skinToggle"),skinMenu=$("skinMenu");
   const finishes=[...skinMenu.querySelectorAll("[data-choice]")];
   let skin=finishes.some(b=>b.dataset.choice===saved.skin)?saved.skin:"alloy";
+  // The same cents value drives both meters. The quadratic matches the printed arc.
+  const dialHand=$("dialHand");
+  let dialValue=0;
+  function setNeedle(cents){
+    dialValue=cents;
+    E.needle.style.left=(50+cents)+"%";
+    if(skin!=="cassette")return;
+    const u=cents/50, y=1+15*u*u;
+    dialHand.setAttribute("x1",200+190*u);
+    dialHand.setAttribute("y1",y);
+    dialHand.setAttribute("x2",200+(190-.46*(34-y))*u);
+  }
+  const marks=[];
+  for(let i=-25;i<=25;i++){
+    const u=i/25, h=i%5===0?10:5;
+    marks.push(`M${(200+188*u).toFixed(2)} ${(5+15*u*u).toFixed(2)}l${(-.46*h*u).toFixed(2)} ${h}`);
+  }
+  $("dialTicks").setAttribute("d",marks.join(" "));
   function paintSkin(){
+    if(skin==="cassette")setNeedle(dialValue);
     document.documentElement.dataset.skin=skin;
     skinToggle.title=t("switchStyle")+" · "+t(skin);
     skinToggle.setAttribute("aria-label",skinToggle.title);
     for(const b of finishes)b.setAttribute("aria-checked",String(b.dataset.choice===skin));
-    const chrome={alloy:"#dededb",studio:"#101218",blues:"#efe4c8"};
+    const chrome={alloy:"#dededb",glacier:"#e2ebf3",titanium:"#1c1d1e",cassette:"#efe2c8",studio:"#101218",blues:"#efe4c8"};
     for(const meta of document.querySelectorAll('meta[name="theme-color"]'))
       meta.content=chrome[skin]||(meta.media?"#111819":"#f4f2eb");
   }
@@ -2272,7 +2521,9 @@ Public License instead of this License.
   function openSkins(index=finishes.findIndex(b=>b.dataset.choice===skin)){
     skinMenu.hidden=false;
     skinToggle.setAttribute("aria-expanded","true");
-    finishes[index].focus({preventScroll:true});
+    const item=finishes[index];
+    skinMenu.scrollTop=item.offsetTop-(skinMenu.clientHeight-item.offsetHeight)/2;
+    item.focus({preventScroll:true});
   }
   skinToggle.addEventListener("click",()=>skinMenu.hidden?openSkins():closeSkins(true));
   for(const b of finishes)b.addEventListener("click",()=>{
@@ -2297,7 +2548,9 @@ Public License instead of this License.
       event.preventDefault();event.stopPropagation();closeSkins(true);return;
     }
     const i=finishes.indexOf(document.activeElement),n=finishes.length;
-    const next={ArrowDown:(i+1)%n,ArrowUp:(i+n-1)%n,Home:0,End:n-1}[key];
+    const columns=finishes[0].offsetTop===finishes[1].offsetTop?2:1;
+    const next={ArrowDown:i+columns<n?i+columns:0,ArrowUp:i>=columns?i-columns:n-1,
+      ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[key];
     if(Number.isInteger(next)){event.preventDefault();finishes[next].focus()}
   });
   function outsideSkinPicker(event){
@@ -2758,7 +3011,7 @@ Public License instead of this License.
   }
   function resetReading(message){
     lastDetectedMidi=null;updateLiveVisual(null);E.freq.textContent="—";show(E.feedback,message);
-    E.cents.textContent="— cents";E.needle.style.left="50%";
+    E.cents.textContent="— cents";setNeedle(0);
     E.meter.setAttribute("aria-valuenow","0");
     lastMeterReading=null;E.meter.setAttribute("aria-valuetext",meterText());
     recentPitches.length=0;smoothFreq=0;setLiveHighlight(null);
@@ -2976,7 +3229,7 @@ Public License instead of this License.
       E.cents.textContent="— cents";
       lastMatch=null;matchTitle();show(E.pitchMatch,"matchWait");
       E.pitchPanel.dataset.quality="idle";
-      E.needle.style.left="50%";
+      setNeedle(0);
       E.meter.setAttribute("aria-valuenow","0");
       lastMeterReading=null;E.meter.setAttribute("aria-valuetext",meterText());
       recentPitches.length=0;smoothFreq=0;
@@ -3009,7 +3262,7 @@ Public License instead of this License.
     E.freq.textContent=fmtFreq(smoothFreq);
     E.pitchPanel.dataset.quality=quality;
     const position=clamp(cents,-50,50);
-    E.needle.style.left=`${50+position}%`;
+    setNeedle(position);
     // The needle repaints at ~18fps; assistive tech does not need that cadence.
     if(now-lastMeterAria>180){
       lastMeterAria=now;
